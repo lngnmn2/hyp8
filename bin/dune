@@ -1,0 +1,4 @@
+(executable
+ (name main)
+ (public_name hl_assistant)
+ (libraries hl_application hl_hyperliquid hl_paper hl_terminal))

@@ -1,0 +1,6 @@
+(library
+ (name hl_application)
+ (public_name hl_assistant.application)
+ (libraries hl_domain hl_ports core)
+ (preprocess
+  (pps ppx_let)))

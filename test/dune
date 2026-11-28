@@ -1,0 +1,19 @@
+(test
+ (name test_hl_assistant)
+ (deps
+  (source_tree fixtures))
+ (libraries
+  hl_domain
+  hl_ports
+  hl_application
+  hl_paper
+  hl_terminal
+  hl_hyperliquid
+  core
+  yojson
+  alcotest
+  qcheck
+  qcheck-alcotest
+  ctypes.foreign)
+ (preprocess
+  (pps ppx_let)))

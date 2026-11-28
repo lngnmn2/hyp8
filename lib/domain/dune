@@ -1,0 +1,4 @@
+(library
+ (name hl_domain)
+ (public_name hl_assistant.domain)
+ (libraries zarith))

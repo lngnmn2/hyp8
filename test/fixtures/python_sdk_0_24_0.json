@@ -1,0 +1,1721 @@
+{
+  "commands": [
+    {
+      "calls": [
+        {
+          "name": "wallet_spot_state",
+          "request": {
+            "user": "0x2222222222222222222222222222222222222222"
+          },
+          "returned": {
+            "balances": [
+              {
+                "coin": "PURR",
+                "hold": "2",
+                "total": "10"
+              }
+            ]
+          },
+          "wire": {
+            "path": "/info",
+            "payload": {
+              "type": "spotClearinghouseState",
+              "user": "0x2222222222222222222222222222222222222222"
+            }
+          }
+        }
+      ],
+      "name": "wallet",
+      "request": {
+        "address": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "address": "0x2222222222222222222222222222222222222222",
+        "balances": [
+          {
+            "hold": "2",
+            "token": "PURR",
+            "total": "10"
+          }
+        ]
+      }
+    },
+    {
+      "calls": [
+        {
+          "name": "account_perpetual_state",
+          "request": {
+            "dex": "",
+            "user": "0x2222222222222222222222222222222222222222"
+          },
+          "returned": {
+            "assetPositions": [
+              {
+                "position": {
+                  "coin": "BTC",
+                  "szi": "-0.012"
+                }
+              }
+            ]
+          },
+          "wire": {
+            "path": "/info",
+            "payload": {
+              "dex": "",
+              "type": "clearinghouseState",
+              "user": "0x2222222222222222222222222222222222222222"
+            }
+          }
+        }
+      ],
+      "name": "account",
+      "request": {
+        "address": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "address": "0x2222222222222222222222222222222222222222",
+        "positions": [
+          {
+            "entry_price": null,
+            "market": "BTC",
+            "size": "-0.012"
+          }
+        ]
+      }
+    },
+    {
+      "calls": [
+        {
+          "name": "pair_metadata",
+          "request": {
+            "dex": ""
+          },
+          "returned": {
+            "universe": [
+              {
+                "name": "BTC",
+                "szDecimals": 3
+              },
+              {
+                "name": "ETH",
+                "szDecimals": 4
+              }
+            ]
+          },
+          "wire": {
+            "path": "/info",
+            "payload": {
+              "dex": "",
+              "type": "meta"
+            }
+          }
+        },
+        {
+          "name": "pair_mids",
+          "request": {
+            "dex": ""
+          },
+          "returned": {
+            "BTC": "30000",
+            "ETH": "2000"
+          },
+          "wire": {
+            "path": "/info",
+            "payload": {
+              "dex": "",
+              "type": "allMids"
+            }
+          }
+        }
+      ],
+      "name": "pair",
+      "request": {
+        "market": "BTC"
+      },
+      "returned": {
+        "market": "BTC",
+        "mid": "30000",
+        "size_decimals": 3
+      }
+    }
+  ],
+  "fixed_nonce": 1700000000000,
+  "sdk": "hyperliquid-dex/hyperliquid-python-sdk",
+  "vault_vectors": [
+    {
+      "name": "vault_order",
+      "operation": "order",
+      "request": {
+        "coin": "BTC",
+        "is_buy": true,
+        "limit_px": 30000.5,
+        "order_type": {
+          "limit": {
+            "tif": "Gtc"
+          }
+        },
+        "reduce_only": true,
+        "sz": 0.012
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "grouping": "na",
+            "orders": [
+              {
+                "a": 0,
+                "b": true,
+                "p": "30000.5",
+                "r": true,
+                "s": "0.012",
+                "t": {
+                  "limit": {
+                    "tif": "Gtc"
+                  }
+                }
+              }
+            ],
+            "type": "order"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x9882244f2c873a92ef5d2da68151b2d7395fbb1ed376edf8a4e2f02ba1d013d8",
+            "s": "0x175867a764b3ac9cf4f513090964c4d1930f82d35ad441d12002f5f7d35cc51",
+            "v": 28
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_set_referrer",
+      "operation": "set_referrer",
+      "request": {
+        "code": "HYP8"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "code": "HYP8",
+            "type": "setReferrer"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xcf715d15e5803a503dbfc26fce2020433364c0ed21f405d813bdbbfee09c92e2",
+            "s": "0x35360fc59e583a42105467f22cd199761448a7d6d3f3064c8a53da2cd38f0157",
+            "v": 28
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_create_sub_account",
+      "operation": "create_sub_account",
+      "request": {
+        "name": "Research"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "name": "Research",
+            "type": "createSubAccount"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xd0306691b0c13ae0b09a0dc0ca24f5e7263e12d02fdac0ffe159a7000d32fa2b",
+            "s": "0x688674eeb48ca27150f13a49cce79fe73a09df9376632e734c1063ff96cbe39",
+            "v": 28
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_usd_class_transfer",
+      "operation": "usd_class_transfer",
+      "request": {
+        "amount": 1.25,
+        "to_perp": true
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "1.25 subaccount:0x3333333333333333333333333333333333333333",
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "toPerp": true,
+            "type": "usdClassTransfer"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x32fb216e91bcd8067c0403d7ae1777375f21f8cd93f93ed917e4c14aaa4c0875",
+            "s": "0x743896fb8fd0707b63fc14afec130586333220e545906127806d6cbcb67441b9",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_send_asset",
+      "operation": "send_asset",
+      "request": {
+        "amount": 1.25,
+        "destination": "0x2222222222222222222222222222222222222222",
+        "destination_dex": "spot",
+        "source_dex": "",
+        "token": "PURR"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "1.25",
+            "destination": "0x2222222222222222222222222222222222222222",
+            "destinationDex": "spot",
+            "fromSubAccount": "0x3333333333333333333333333333333333333333",
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "sourceDex": "",
+            "token": "PURR",
+            "type": "sendAsset"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x5e1e5db96fcf516ca0257183a1c7724e1c2f4b1ca6e2385d8df8c7a5eb03b320",
+            "s": "0x6bf2c6b896b0e153367915f83f577e827fc6dce3c7191ca46c51139ae2c2357f",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_sub_account_transfer",
+      "operation": "sub_account_transfer",
+      "request": {
+        "is_deposit": true,
+        "sub_account_user": "0x2222222222222222222222222222222222222222",
+        "usd": 50
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "isDeposit": true,
+            "subAccountUser": "0x2222222222222222222222222222222222222222",
+            "type": "subAccountTransfer",
+            "usd": 50
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x3d1a8bb290b07d91acbcd1a16edffbb667f3a4d07077b4e468ef0f4c056784c5",
+            "s": "0x4eb5c36a16e8603742d8b681131d60480b8ea6d8671260c84c8cbcb99096f5f5",
+            "v": 28
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_sub_account_spot_transfer",
+      "operation": "sub_account_spot_transfer",
+      "request": {
+        "amount": 2.5,
+        "is_deposit": true,
+        "sub_account_user": "0x2222222222222222222222222222222222222222",
+        "token": "PURR"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "2.5",
+            "isDeposit": true,
+            "subAccountUser": "0x2222222222222222222222222222222222222222",
+            "token": "PURR",
+            "type": "subAccountSpotTransfer"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x38aca9e2493d89ee8e82b0ac96d5d5a5ce489a0ac5c3f935d296b06a4676476",
+            "s": "0x75a5b3fa10c232e6c1f900753781d656ff44a979819c1ca3e80fb8a6dc20811e",
+            "v": 27
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_vault_usd_transfer",
+      "operation": "vault_usd_transfer",
+      "request": {
+        "is_deposit": true,
+        "usd": 50,
+        "vault_address": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "isDeposit": true,
+            "type": "vaultTransfer",
+            "usd": 50,
+            "vaultAddress": "0x2222222222222222222222222222222222222222"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x1b0af7da354256fa84befc5c7ed64f0ed3cb5432ae007a0a2a68d115ba727b23",
+            "s": "0x6bf02f7157d0435156d5d60e70b0dd7db887733bcd425ea1b9b6ac0988fc8512",
+            "v": 28
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_multi_sig",
+      "operation": "multi_sig",
+      "request": {
+        "inner_action": {
+          "type": "noop"
+        },
+        "multi_sig_user": "0x2222222222222222222222222222222222222222",
+        "nonce": 1700000000000,
+        "signatures": [
+          {
+            "r": "0x6666666666666666666666666666666666666666666666666666666666666666",
+            "s": "0x7777777777777777777777777777777777777777777777777777777777777777",
+            "v": 27
+          }
+        ],
+        "vault_address": "0x4444444444444444444444444444444444444444"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "payload": {
+              "action": {
+                "type": "noop"
+              },
+              "multiSigUser": "0x2222222222222222222222222222222222222222",
+              "outerSigner": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+            },
+            "signatureChainId": "0x66eee",
+            "signatures": [
+              {
+                "r": "0x6666666666666666666666666666666666666666666666666666666666666666",
+                "s": "0x7777777777777777777777777777777777777777777777777777777777777777",
+                "v": 27
+              }
+            ],
+            "type": "multiSig"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x230a52605df03adaedf14936a9ab2be72f36247b87ac83e62ba444c192653010",
+            "s": "0x542c10d677c351107483597fef8a83a2831db8e27b959c03516dc8fcda440b18",
+            "v": 28
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "name": "vault_noop",
+      "operation": "noop",
+      "request": {
+        "nonce": 1700000000000
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "type": "noop"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xfb2372a69e977fc18179e08777bfce762b4f093ec2652306e0857a968feeb8c",
+            "s": "0x3b1e45ba9daaf646c4a4305efefce2cbd575f6d656b73f610a4ac4749ac518a5",
+            "v": 27
+          },
+          "vaultAddress": "0x3333333333333333333333333333333333333333"
+        }
+      },
+      "vault_address": "0x3333333333333333333333333333333333333333"
+    }
+  ],
+  "vectors": [
+    {
+      "name": "order",
+      "request": {
+        "coin": "BTC",
+        "is_buy": true,
+        "limit_px": 30000.5,
+        "order_type": {
+          "limit": {
+            "tif": "Gtc"
+          }
+        },
+        "reduce_only": true,
+        "sz": 0.012
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "grouping": "na",
+            "orders": [
+              {
+                "a": 0,
+                "b": true,
+                "p": "30000.5",
+                "r": true,
+                "s": "0.012",
+                "t": {
+                  "limit": {
+                    "tif": "Gtc"
+                  }
+                }
+              }
+            ],
+            "type": "order"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xc3217d5b97eaf7c2c56a4a25903dab2d7d40e72ad73b6c464d2ce4203fcc3b23",
+            "s": "0x5aff25d48e17382e1951ba845e82f9393cb22f169af7a704a0a1eb4297cbae93",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "bulk_orders",
+      "request": {
+        "orders": [
+          {
+            "coin": "BTC",
+            "is_buy": true,
+            "limit_px": 30000.5,
+            "order_type": {
+              "limit": {
+                "tif": "Gtc"
+              }
+            },
+            "reduce_only": true,
+            "sz": 0.012
+          }
+        ]
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "grouping": "na",
+            "orders": [
+              {
+                "a": 0,
+                "b": true,
+                "p": "30000.5",
+                "r": true,
+                "s": "0.012",
+                "t": {
+                  "limit": {
+                    "tif": "Gtc"
+                  }
+                }
+              }
+            ],
+            "type": "order"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xc3217d5b97eaf7c2c56a4a25903dab2d7d40e72ad73b6c464d2ce4203fcc3b23",
+            "s": "0x5aff25d48e17382e1951ba845e82f9393cb22f169af7a704a0a1eb4297cbae93",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "modify_order",
+      "request": {
+        "oid": 91490942,
+        "order": {
+          "cloid": "0xabababababababababababababababab",
+          "coin": "BTC",
+          "is_buy": false,
+          "limit_px": 29900.25,
+          "order_type": {
+            "limit": {
+              "tif": "Alo"
+            }
+          },
+          "reduce_only": false,
+          "sz": 0.006
+        }
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "modifies": [
+              {
+                "oid": 91490942,
+                "order": {
+                  "a": 0,
+                  "b": false,
+                  "c": "0xabababababababababababababababab",
+                  "p": "29900.25",
+                  "r": false,
+                  "s": "0.006",
+                  "t": {
+                    "limit": {
+                      "tif": "Alo"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "batchModify"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x7339707f053f232295dc5ea652f948cc3f106c532fef5db171b4bf7ab3a593d6",
+            "s": "0x7dc4ce8cc933316b80f6ee0a94a05cc75049e8f8baa4a0c574ef28b5c5fc29f0",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "bulk_modify_orders_new",
+      "request": {
+        "modifies": [
+          {
+            "oid": 91490942,
+            "order": {
+              "cloid": "0xabababababababababababababababab",
+              "coin": "BTC",
+              "is_buy": false,
+              "limit_px": 29900.25,
+              "order_type": {
+                "limit": {
+                  "tif": "Alo"
+                }
+              },
+              "reduce_only": false,
+              "sz": 0.006
+            }
+          }
+        ]
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "modifies": [
+              {
+                "oid": 91490942,
+                "order": {
+                  "a": 0,
+                  "b": false,
+                  "c": "0xabababababababababababababababab",
+                  "p": "29900.25",
+                  "r": false,
+                  "s": "0.006",
+                  "t": {
+                    "limit": {
+                      "tif": "Alo"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "batchModify"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x7339707f053f232295dc5ea652f948cc3f106c532fef5db171b4bf7ab3a593d6",
+            "s": "0x7dc4ce8cc933316b80f6ee0a94a05cc75049e8f8baa4a0c574ef28b5c5fc29f0",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "market_open",
+      "request": {
+        "market": "BTC",
+        "mid": "30000",
+        "side": "buy",
+        "size": 0.012,
+        "slippage": 0.05
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "grouping": "na",
+            "orders": [
+              {
+                "a": 0,
+                "b": true,
+                "p": "31500",
+                "r": false,
+                "s": "0.012",
+                "t": {
+                  "limit": {
+                    "tif": "Ioc"
+                  }
+                }
+              }
+            ],
+            "type": "order"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xed740e026365fa9f9fd7c61afcf954a35e40443836df45226ffbda0b6ffc4e82",
+            "s": "0x25e42f1dd57d48b2ba0ec161709ac9c86963bb8fd326fe89cc080936182e5d14",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "market_close",
+      "request": {
+        "market": "BTC",
+        "mid": "30000",
+        "position_size": "-0.012",
+        "slippage": 0.05
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "grouping": "na",
+            "orders": [
+              {
+                "a": 0,
+                "b": true,
+                "p": "31500",
+                "r": true,
+                "s": "0.012",
+                "t": {
+                  "limit": {
+                    "tif": "Ioc"
+                  }
+                }
+              }
+            ],
+            "type": "order"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xc5786db0782ddf629735b51753991ac9db2599b6c0e9a27a81fdfd03214525a",
+            "s": "0x7eb4c8d83a5f9a99647579d3e59a9c2c4ab2a7b572b69cc5847341c4200ff186",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "cancel",
+      "request": {
+        "coin": "BTC",
+        "oid": 91490942
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "cancels": [
+              {
+                "a": 0,
+                "o": 91490942
+              }
+            ],
+            "type": "cancel"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x999995d7c1fcb9d3131ddb07d7dac2c0dcd850051dcd1e9450b7edc8f20f443f",
+            "s": "0x734f539b740674b4132dc9c4189a8dfa47b9378a02f759c8a2e7f68c361abf73",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "cancel_by_cloid",
+      "request": {
+        "cloid": "0xabababababababababababababababab",
+        "coin": "BTC"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "cancels": [
+              {
+                "asset": 0,
+                "cloid": "0xabababababababababababababababab"
+              }
+            ],
+            "type": "cancelByCloid"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x6e6f4044482720383c2342b7fa5e03c5d93bb09fe490492454748bb0f7258b4f",
+            "s": "0x349a342ccf090509b4f8dddfa8c2a40dbc870d6b1432406ca83c93088ff152aa",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "bulk_cancel",
+      "request": {
+        "cancels": [
+          {
+            "coin": "BTC",
+            "oid": 91490942
+          }
+        ]
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "cancels": [
+              {
+                "a": 0,
+                "o": 91490942
+              }
+            ],
+            "type": "cancel"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x999995d7c1fcb9d3131ddb07d7dac2c0dcd850051dcd1e9450b7edc8f20f443f",
+            "s": "0x734f539b740674b4132dc9c4189a8dfa47b9378a02f759c8a2e7f68c361abf73",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "bulk_cancel_by_cloid",
+      "request": {
+        "cancels": [
+          {
+            "cloid": "0xabababababababababababababababab",
+            "coin": "BTC"
+          }
+        ]
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "cancels": [
+              {
+                "asset": 0,
+                "cloid": "0xabababababababababababababababab"
+              }
+            ],
+            "type": "cancelByCloid"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x6e6f4044482720383c2342b7fa5e03c5d93bb09fe490492454748bb0f7258b4f",
+            "s": "0x349a342ccf090509b4f8dddfa8c2a40dbc870d6b1432406ca83c93088ff152aa",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "schedule_cancel",
+      "request": {
+        "time": 1700000006000
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "time": 1700000006000,
+            "type": "scheduleCancel"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x5139136ea141155c2ffe5ea579471a03940f281faa3b106249dd8736f9d2e8d6",
+            "s": "0x3760b2aec177bbf4ad3509201e07dc535832b44d88e432b9356ae468858a22f6",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "update_leverage",
+      "request": {
+        "is_cross": false,
+        "leverage": 5,
+        "market": "BTC"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "asset": 0,
+            "isCross": false,
+            "leverage": 5,
+            "type": "updateLeverage"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x198ce0fc22b5483a015ce74424fbc88e25ca02ae48dcc34d0eb3a26b4b015927",
+            "s": "0x263032877cf69e1477a89568acfec2dc089a40fc12978db614b59f661474a53c",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "update_isolated_margin",
+      "request": {
+        "amount_usd": 10.25,
+        "market": "BTC"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "asset": 0,
+            "isBuy": true,
+            "ntli": 10250000,
+            "type": "updateIsolatedMargin"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x5255bc6cfe3564be1ba39e9786a811311dacedf501153eee73fa028e1b543f34",
+            "s": "0xee6896230dc6ae4971da116fd70be79122c649583a2b1c604f5ad9813f46a1c",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "set_referrer",
+      "request": {
+        "code": "ABCDEF"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "code": "ABCDEF",
+            "type": "setReferrer"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x40567f2a9f6c4317108f764579235fb72eb044aa283594aa945b54cc3048d9dc",
+            "s": "0x31bb663fff03473ed1709db0806f7c3cb0877c91eab54c649dbe2149ac9a6c35",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "create_sub_account",
+      "request": {
+        "name": "codex-test"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "name": "codex-test",
+            "type": "createSubAccount"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x661566ec429d6f7347b864d7b0986bc056589403712501f347350eb9d9e71f16",
+            "s": "0x4841c9b73e18a0d3cb629a38e3008e6b87979d0ee24b7df1d033b828f102129a",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "usd_class_transfer",
+      "request": {
+        "amount": 1.23,
+        "to_perp": true
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "1.23",
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "toPerp": true,
+            "type": "usdClassTransfer"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x20dcba0ab6c09da599a06418eb3411607cb5f9b26996b69ffb116229e1eb010f",
+            "s": "0x46e3daa44a58b2eac1420aa6ab154baa492dab24966148911d127df28d47c346",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "send_asset",
+      "request": {
+        "amount": 0.5,
+        "destination": "0x2222222222222222222222222222222222222222",
+        "destination_dex": "spot",
+        "source_dex": "",
+        "token": "PURR:0x4444444444444444444444444444444444444444"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "0.5",
+            "destination": "0x2222222222222222222222222222222222222222",
+            "destinationDex": "spot",
+            "fromSubAccount": "",
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "sourceDex": "",
+            "token": "PURR:0x4444444444444444444444444444444444444444",
+            "type": "sendAsset"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x855a88c22b7eb4beb1cc48722df916d10e81b5096941752aeff0a8acf6c4be29",
+            "s": "0x46d9ffd5fa517f693c03bc2c9c1acd94dc8da94d5fcbe8d7fd33684293a1492b",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "sub_account_transfer",
+      "request": {
+        "is_deposit": true,
+        "sub_account_user": "0x2222222222222222222222222222222222222222",
+        "usd": 1000000
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "isDeposit": true,
+            "subAccountUser": "0x2222222222222222222222222222222222222222",
+            "type": "subAccountTransfer",
+            "usd": 1000000
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xa29f0f4435c2608c9c6eb5c6b819e23dc97247dc98b0bdcd000ddcbaecc9755e",
+            "s": "0x1ee097ca3385bee3633c629a41b0a148ed5b2af7fa15a7bc7f6ed71985ca3af1",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "sub_account_spot_transfer",
+      "request": {
+        "amount": 0.5,
+        "is_deposit": false,
+        "sub_account_user": "0x2222222222222222222222222222222222222222",
+        "token": "PURR:0x4444444444444444444444444444444444444444"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "0.5",
+            "isDeposit": false,
+            "subAccountUser": "0x2222222222222222222222222222222222222222",
+            "token": "PURR:0x4444444444444444444444444444444444444444",
+            "type": "subAccountSpotTransfer"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xeca809d35329757f3f8685230f29f6861b9853ed3fc7126004db560e72df5579",
+            "s": "0x41c214481f78b0223b237d769db4bda560e40ffc891a2f2c46a91c06704115f0",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "vault_usd_transfer",
+      "request": {
+        "is_deposit": true,
+        "usd": 1000000,
+        "vault_address": "0x3333333333333333333333333333333333333333"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "isDeposit": true,
+            "type": "vaultTransfer",
+            "usd": 1000000,
+            "vaultAddress": "0x3333333333333333333333333333333333333333"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xfb21966a1de1600c4eebda7308aa5f221ab530bdb51233b910647193278a92c5",
+            "s": "0x70f9e53229c8dd6cd12b5423cbc0f383ca9d7ec8a0893a95dd740c004243964d",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "usd_transfer",
+      "request": {
+        "amount": 1.23,
+        "destination": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "1.23",
+            "destination": "0x2222222222222222222222222222222222222222",
+            "hyperliquidChain": "Testnet",
+            "signatureChainId": "0x66eee",
+            "time": 1700000000000,
+            "type": "usdSend"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xab3e70b1d3d4373adcb3e4b793dbfc68fdf35f3df7725470406043c6a8b1bbf0",
+            "s": "0x593fcbeabd41f7e823a6cca47af0e82a5a3f3e73c5b3b203820ab488e562756c",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "spot_transfer",
+      "request": {
+        "amount": 0.5,
+        "destination": "0x2222222222222222222222222222222222222222",
+        "token": "PURR:0x4444444444444444444444444444444444444444"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "0.5",
+            "destination": "0x2222222222222222222222222222222222222222",
+            "hyperliquidChain": "Testnet",
+            "signatureChainId": "0x66eee",
+            "time": 1700000000000,
+            "token": "PURR:0x4444444444444444444444444444444444444444",
+            "type": "spotSend"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xa49ff5c3d83066fc33a7769b2dc9a5dad2fd7bf5476dd5ee600bcd7cd9cefa5a",
+            "s": "0xc9774cb5f44d6a4aef6c05a3dd21fd1638390e9d725f840e915816aa1f8121c",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "token_delegate",
+      "request": {
+        "is_undelegate": false,
+        "validator": "0x2222222222222222222222222222222222222222",
+        "wei": 1000000000000000000
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "hyperliquidChain": "Testnet",
+            "isUndelegate": false,
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "type": "tokenDelegate",
+            "validator": "0x2222222222222222222222222222222222222222",
+            "wei": 1000000000000000000
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xd97cf023dd93e1cc615dee0459b45615cd72fe995629c4f29f7ad28eb4751853",
+            "s": "0x225eb3ee3a0b768d222a5cdfa117c13cbd540bb44e8e04bff126f41488b74b6b",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "withdraw_from_bridge",
+      "request": {
+        "amount": 1.23,
+        "destination": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "amount": "1.23",
+            "destination": "0x2222222222222222222222222222222222222222",
+            "hyperliquidChain": "Testnet",
+            "signatureChainId": "0x66eee",
+            "time": 1700000000000,
+            "type": "withdraw3"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x3a9a2bda5898bb92acc5f3e961837274204997e9f12840c217545290d0d29f4e",
+            "s": "0x38221756f533baae51d80bd1eb1db48f74a5efdb6b590746b866c354891fe8a8",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "approve_agent",
+      "request": {
+        "generated_agent_address": "0xe1fAE9b4fAB2F5726677ECfA912d96b0B683e6a9",
+        "generated_agent_key": "0x5555555555555555555555555555555555555555555555555555555555555555",
+        "name": "codex-test"
+      },
+      "returned": [
+        {
+          "path": "/exchange",
+          "payload": {
+            "action": {
+              "agentAddress": "0xe1fAE9b4fAB2F5726677ECfA912d96b0B683e6a9",
+              "agentName": "codex-test",
+              "hyperliquidChain": "Testnet",
+              "nonce": 1700000000000,
+              "signatureChainId": "0x66eee",
+              "type": "approveAgent"
+            },
+            "expiresAfter": null,
+            "nonce": 1700000000000,
+            "signature": {
+              "r": "0xeb5cff9c516738496e1bfbf77b1de654755fa59aae710206c1df969733c0beb6",
+              "s": "0x594c4346afc44e353878ae79c7fe0fd5dd10f1cdb03d96dd6bc45aa7ba09a738",
+              "v": 27
+            },
+            "vaultAddress": null
+          }
+        },
+        "0x5555555555555555555555555555555555555555555555555555555555555555"
+      ]
+    },
+    {
+      "name": "approve_builder_fee",
+      "request": {
+        "builder": "0x2222222222222222222222222222222222222222",
+        "max_fee_rate": "0.001%"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "builder": "0x2222222222222222222222222222222222222222",
+            "hyperliquidChain": "Testnet",
+            "maxFeeRate": "0.001%",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "type": "approveBuilderFee"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xdc324bcffee3f91c840e1965b00dac98843a0c55acb9476bdfa4af40c5aa64f6",
+            "s": "0x4d3cb70729a3978a365f2147093b893176f5d0c2cbf1e2f5fe5e0cea94a97503",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "convert_to_multi_sig_user",
+      "request": {
+        "authorized_users": [
+          "0x2222222222222222222222222222222222222222",
+          "0x3333333333333333333333333333333333333333"
+        ],
+        "threshold": 2
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "signers": "{\"authorizedUsers\": [\"0x2222222222222222222222222222222222222222\", \"0x3333333333333333333333333333333333333333\"], \"threshold\": 2}",
+            "type": "convertToMultiSigUser"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xd810704200dc5ee12a299c4777cae01fd7ad3f4b42e6b2043eff2810ce08525f",
+            "s": "0x781caab69cc233066303f75d7f8c5d17e7204694f7578ad7a6e13efe90ed522",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "multi_sig",
+      "request": {
+        "inner_action": {
+          "type": "noop"
+        },
+        "multi_sig_user": "0x2222222222222222222222222222222222222222",
+        "nonce": 1700000000000,
+        "signatures": [
+          {
+            "r": "0x6666666666666666666666666666666666666666666666666666666666666666",
+            "s": "0x7777777777777777777777777777777777777777777777777777777777777777",
+            "v": 27
+          }
+        ],
+        "vault_address": "0x3333333333333333333333333333333333333333"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "payload": {
+              "action": {
+                "type": "noop"
+              },
+              "multiSigUser": "0x2222222222222222222222222222222222222222",
+              "outerSigner": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+            },
+            "signatureChainId": "0x66eee",
+            "signatures": [
+              {
+                "r": "0x6666666666666666666666666666666666666666666666666666666666666666",
+                "s": "0x7777777777777777777777777777777777777777777777777777777777777777",
+                "v": 27
+              }
+            ],
+            "type": "multiSig"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xac20627ef2b6fc476c51f0ef2240418242be91c23cc7119ede5b29e36382d8b6",
+            "s": "0x4f36b7fbe722230e59b52f57932c32793cd48ed473e079e03b8020a8afa18d4",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "agent_enable_dex_abstraction",
+      "request": {},
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "type": "agentEnableDexAbstraction"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x808676b025b449c0c47b81c9af929886a3627253c75220814603f663c11b5c4",
+            "s": "0x348c7233db6cd3299850168c942c669fd0c106175ff455b26d8fa3e68653270c",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "agent_set_abstraction",
+      "request": {
+        "abstraction": "u"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "abstraction": "u",
+            "type": "agentSetAbstraction"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0x2e0b0b1b54b3ec9c220733bed41f3ea2490a447b093ac4d7ddf9a686b52485e",
+            "s": "0x7ff9bdc3c1494861b5b8d7d8eb6256b9b34adaff685431c7428b269a1a76a6bb",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "user_dex_abstraction",
+      "request": {
+        "enabled": true,
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "enabled": true,
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "type": "userDexAbstraction",
+            "user": "0x2222222222222222222222222222222222222222"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xda674e820ab835d7081575151cfebd360cc8f666671ed9d94cc6e7dfbf90d152",
+            "s": "0x3a319f907b5ce5f1a87d32b1eb2b0889a57b3503184217ac882aaf33fa5d9795",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "user_set_abstraction",
+      "request": {
+        "abstraction": "unifiedAccount",
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "abstraction": "unifiedAccount",
+            "hyperliquidChain": "Testnet",
+            "nonce": 1700000000000,
+            "signatureChainId": "0x66eee",
+            "type": "userSetAbstraction",
+            "user": "0x2222222222222222222222222222222222222222"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xdcb5abd2807c202a5167921956efcd19208057d1930acccf446d99ffb6147d2c",
+            "s": "0x722d30e3672f06dbd3a38f7f7a47e24f8fa23f1ddcefe4d9826ee2b5f5c5a504",
+            "v": 27
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "noop",
+      "request": {
+        "nonce": 1700000000000
+      },
+      "returned": {
+        "path": "/exchange",
+        "payload": {
+          "action": {
+            "type": "noop"
+          },
+          "expiresAfter": null,
+          "nonce": 1700000000000,
+          "signature": {
+            "r": "0xf6a09e1b0ddf30b51882845c8aaa4f4f13c8cbe67f43a27ea4cf88b4f105af79",
+            "s": "0x70674d28bbdb930ae4ef1152b719ccb40642e87ddd182c307bc49213fe9e595",
+            "v": 28
+          },
+          "vaultAddress": null
+        }
+      }
+    },
+    {
+      "name": "info_user_state",
+      "request": {
+        "dex": "",
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "assetPositions": [
+          {
+            "position": {
+              "coin": "BTC",
+              "szi": "-0.012"
+            }
+          }
+        ]
+      },
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "dex": "",
+          "type": "clearinghouseState",
+          "user": "0x2222222222222222222222222222222222222222"
+        }
+      }
+    },
+    {
+      "name": "info_spot_user_state",
+      "request": {
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": {
+        "balances": [
+          {
+            "coin": "PURR",
+            "hold": "2",
+            "total": "10"
+          }
+        ]
+      },
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "type": "spotClearinghouseState",
+          "user": "0x2222222222222222222222222222222222222222"
+        }
+      }
+    },
+    {
+      "name": "info_open_orders",
+      "request": {
+        "dex": "",
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": [],
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "dex": "",
+          "type": "openOrders",
+          "user": "0x2222222222222222222222222222222222222222"
+        }
+      }
+    },
+    {
+      "name": "info_frontend_open_orders",
+      "request": {
+        "dex": "",
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": [],
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "dex": "",
+          "type": "frontendOpenOrders",
+          "user": "0x2222222222222222222222222222222222222222"
+        }
+      }
+    },
+    {
+      "name": "info_all_mids",
+      "request": {
+        "dex": ""
+      },
+      "returned": {
+        "BTC": "30000",
+        "ETH": "2000"
+      },
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "dex": "",
+          "type": "allMids"
+        }
+      }
+    },
+    {
+      "name": "info_user_fills",
+      "request": {
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": [],
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "type": "userFills",
+          "user": "0x2222222222222222222222222222222222222222"
+        }
+      }
+    },
+    {
+      "name": "info_user_fills_by_time",
+      "request": {
+        "start_time": 1699999940000,
+        "user": "0x2222222222222222222222222222222222222222"
+      },
+      "returned": [],
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "aggregateByTime": false,
+          "endTime": null,
+          "startTime": 1699999940000,
+          "type": "userFillsByTime",
+          "user": "0x2222222222222222222222222222222222222222"
+        }
+      }
+    },
+    {
+      "name": "info_meta",
+      "request": {},
+      "returned": {
+        "universe": [
+          {
+            "name": "BTC",
+            "szDecimals": 3
+          },
+          {
+            "name": "ETH",
+            "szDecimals": 4
+          }
+        ]
+      },
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "dex": "",
+          "type": "meta"
+        }
+      }
+    },
+    {
+      "name": "info_spot_meta",
+      "request": {},
+      "returned": {
+        "tokens": [
+          {
+            "index": 0,
+            "name": "USDC",
+            "szDecimals": 6,
+            "weiDecimals": 8
+          },
+          {
+            "index": 1,
+            "name": "PURR",
+            "szDecimals": 0,
+            "weiDecimals": 8
+          }
+        ],
+        "universe": [
+          {
+            "index": 0,
+            "name": "PURR/USDC",
+            "tokens": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "wire": {
+        "path": "/info",
+        "payload": {
+          "type": "spotMeta"
+        }
+      }
+    }
+  ],
+  "version": "0.24.0",
+  "wallet_address": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A"
+}

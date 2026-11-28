@@ -1,0 +1,6 @@
+(library
+ (name hl_terminal)
+ (public_name hl_assistant.terminal)
+ (libraries hl_domain hl_application hl_ports core core_unix)
+ (preprocess
+  (pps ppx_let)))

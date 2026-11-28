@@ -1,0 +1,4 @@
+(library
+ (name hl_paper)
+ (public_name hl_assistant.paper)
+ (libraries hl_domain hl_ports))

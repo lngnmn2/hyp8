@@ -1,0 +1,5 @@
+(library
+ (name hl_hyperliquid)
+ (public_name hl_assistant.hyperliquid)
+ (modules_without_implementation clock http signer gpg)
+ (libraries hl_domain hl_ports yojson zarith ctypes.foreign core_unix))
